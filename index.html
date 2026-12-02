@@ -1,54 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8" />
-  <title>Sunrise Tea &amp; Snack Corner</title>
+    <title>Login - Student Sports Club</title>
+    <link rel="stylesheet" href="content/style.css">
 </head>
 <body>
-  <h1>Sunrise Tea &amp; Snack Corner</h1>
-  <p>Fresh tea and warm snacks every morning.</p>
+    <div class="login-box">
+	<h2>Student Login</h2>
+    <Table   width="250px">
+	<form onsubmit="return validateForm()">
+        <tr>
+		<td><label>Age :</label></td>
+        <td><input type="text" id="age" name="age"></td>
+		</tr>
+        <tr>
+		<td><label>Email :</label></td>
+        <td><input type="text" id="email" name="email"></td>
+		</tr>
+        <tr>
+		<td colspan="2">
+		<input type="submit" value="Submit"></td>
+		</tr>
+    </form>
+	</div>
+	</table>
+  
+    <script>
+        function validateForm() {
+            var age = document.getElementById("age").value.trim();
+            var email = document.getElementById("email").value.trim();
 
-  <h2>Today's Menu</h2>
-  <ul>
-    <li>Plain Tea - Rs. 100</li>
-    <li>Milk Tea - Rs. 150</li>
-    <li>Vegetable Roll - Rs. 120</li>
-  </ul>
+            // Check if Age is empty or not a number
+            if (age === "" || isNaN(age)) {
+                alert("Age should not be empty and must be a number.");
+                return false;
+            }
 
-  <h2>Order Form</h2>
-  <form>
-    <label>Your Name:</label><br />
-    <input type="text" id="name" /><br /><br />
+            // Check if Email is empty or missing '@'
+            if (email === "" || email.indexOf("@") === -1) {
+                alert("Email should not be empty and must contain '@'.");
+                return false;
+            }
 
-    <label>Choose Item Price (Rs.):</label><br />
-    <select id="price">
-      <option value="100">Plain Tea - Rs. 100</option>
-      <option value="150">Milk Tea - Rs. 150</option>
-      <option value="120">Vegetable Roll - Rs. 120</option>
-    </select><br /><br />
-
-    <label>Quantity:</label><br />
-    <input type="number" id="qty" value="1" min="1" /><br /><br />
-
-    <button type="button" onclick="showOrder()">Place Order</button>
-  </form>
-
-  <p id="result"></p>
-
-  <script>
-    function calculateTotal(price, qty) {
-      return price * qty;
-    }
-
-    function showOrder() {
-      var name = document.getElementById("name").value;
-      var price = document.getElementById("price").value;
-      var qty = document.getElementById("qty").value;
-      var total = calculateTotal(price, qty);
-
-      document.getElementById("result").innerHTML =
-        "Thank you, " + name + "! Total: Rs. " + total;
-    }
-  </script>
+            // If both are valid, go to the home page
+            alert("Login successful!");
+            window.location.href = "content/home.html";
+            return false; // Prevents default form reload so redirect works
+        }
+    </script>
 </body>
 </html>
